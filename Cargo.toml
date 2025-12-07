@@ -3,16 +3,9 @@ name = "rust_ftl"
 version = "0.1.0"
 edition = "2024"
 
-[features]
-default = ["render"]
-atlas = []
-render = []
-serde = ["dep:serde", "bevy/serialize"]
-
 [dependencies]
 bevy = "0.17.3"
-bevy_ecs_tilemap = "0.17.0"
-serde = { version = "1", features = ["derive"], optional = true }
+bevy_ecs_tilemap = { version = "0.17.0", features = ["atlas", "render"] }
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]

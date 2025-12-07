@@ -23,19 +23,14 @@ fn main() {
         .run();
 }
 
-fn startup(
-    mut commands: Commands,
-    asset_server: Res<AssetServer>,
-    #[cfg(all(not(feature = "atlas"), feature = "render"))] array_texture_loader: Res<
-        ArrayTextureLoader,
-    >,
-) {
+fn startup(mut commands: Commands, asset_server: Res<AssetServer>) {
     commands.spawn(Camera2d);
 
     let texture_handle: Handle<Image> = asset_server.load("textures/tiles/tiles.png");
     let map_size = TilemapSize { x: 32, y: 32 };
-    let tilemap_entity = commands.spawn_empty().id();
     let mut tile_storage = TileStorage::empty(map_size);
+    let map_type = TilemapType::Square;
+    let tilemap_entity = commands.spawn_empty().id();
 
     for x in 0..map_size.x {
         for y in 0..map_size.y {
@@ -44,6 +39,7 @@ fn startup(
                 .spawn(TileBundle {
                     position: tile_pos,
                     tilemap_id: TilemapId(tilemap_entity),
+                    texture_index: TileTextureIndex(3),
                     ..Default::default()
                 })
                 .id();
@@ -53,27 +49,17 @@ fn startup(
 
     let tile_size = TilemapTileSize { x: 16.0, y: 16.0 };
     let grid_size = tile_size.into();
-    let map_type = TilemapType::default();
 
     commands.entity(tilemap_entity).insert(TilemapBundle {
         grid_size,
-        map_type,
         size: map_size,
         storage: tile_storage,
+        map_type,
         texture: TilemapTexture::Single(texture_handle),
         tile_size,
         anchor: TilemapAnchor::Center,
         ..Default::default()
     });
-
-    #[cfg(all(not(feature = "atlas"), feature = "render"))]
-    {
-        array_texture_loader.add(TilemapArrayTexture {
-            texture: TilemapTexture::Single(asset_server.load("tiles.png")),
-            tile_size,
-            ..Default::default()
-        });
-    }
 }
 
 fn swap_texture_or_hide(

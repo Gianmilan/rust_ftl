@@ -1,8 +1,10 @@
+use bevy::input::mouse::AccumulatedMouseScroll;
 use bevy::{input::ButtonInput, math::Vec3, prelude::*};
 
 pub fn movement(
     time: Res<Time>,
     keyboard_input: Res<ButtonInput<KeyCode>>,
+    mouse_wheel_input: Res<AccumulatedMouseScroll>,
     mut query: Query<(&mut Transform, &mut Projection), With<Camera>>,
 ) {
     for (mut transform, mut projection) in query.iter_mut() {
@@ -28,11 +30,11 @@ pub fn movement(
             continue;
         };
 
-        if keyboard_input.pressed(KeyCode::KeyZ) {
+        if keyboard_input.pressed(KeyCode::KeyZ) || -mouse_wheel_input.delta.y > 0.0 {
             ortho.scale += 0.1;
         }
 
-        if keyboard_input.pressed(KeyCode::KeyX) {
+        if keyboard_input.pressed(KeyCode::KeyX) || mouse_wheel_input.delta.y > 0.0 {
             ortho.scale -= 0.1;
         }
 
