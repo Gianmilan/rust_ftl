@@ -1,0 +1,57 @@
+# ================================
+# Cargo/Rust
+# ================================
+/target/
+**/*.rs.bk
+Cargo.toml.bk
+Cargo.lock
+
+# ================================
+# Bevy
+# ================================
+/assets/**/*.import
+/assets/cache/
+/assets/processed/
+/local/
+/assets/**/.godot/
+
+# ================================
+# RustRover & IDEs
+# ================================
+# JetBrains
+.idea/
+*.iws
+*.iml
+*.ipr
+.rustrover/
+rustrover_cargo_run.xml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Others
+.vs/
+*.sublime-*
+sublime-*
+*.swp
+*.swo
+*~
+
+# ================================
+# OS & Environment
+# ================================
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# ================================
+# Output files
+# ================================
+*.exe
+*.pdb
+*.so
+*.dylib
+*.dll
